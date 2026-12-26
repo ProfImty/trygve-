@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trygve Brain</title>
+<style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family: Georgia, serif; }
+  body {
+    min-height:100vh; display:flex; align-items:center; justify-content:center;
+    background: radial-gradient(circle at top, #2b2110, #0d0b07 65%);
+    color:#f5e6c4; padding:20px;
+  }
+  .card {
+    max-width:750px; width:100%; text-align:center; padding:45px 30px;
+    background:rgba(255,255,255,0.04); border:1px solid rgba(212,175,55,0.45);
+    border-radius:24px; box-shadow:0 20px 60px rgba(0,0,0,0.6);
+  }
+  h1 { font-size:44px; letter-spacing:2px; color:#d4af37; }
+  .subtitle { margin:10px 0 35px; font-style:italic; opacity:0.85; }
+  #quote { font-size:28px; line-height:1.5; min-height:130px; transition: opacity 0.4s; }
+.fade-out { opacity:0; }
+
+  #counter { margin:25px 0; opacity:0.7; font-size:14px; }
+  button {
+    background:#d4af37; color:#111; border:none; padding:13px 20px;
+    margin:6px; border-radius:999px; font-weight:bold; cursor:pointer;
+  }
+  button:hover { opacity:0.85; }
+  .ghost { background:transparent; color:#d4af37; border:1px solid #d4af37; }
+  #favorites { text-align:left; margin-top:30px; display:none; }
+  #favorites li { margin:12px 0 12px 20px; line-height:1.5; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>Trygve Brain</h1>
+    <p class="subtitle">Proverbs and quotes collected by Sage</p>
+    <p id="quote">Click New Wisdom to begin.</p>
+    <p id="counter"></p>
+    <button onclick="newQuote()">New Wisdom</button>
+    <button class="ghost" onclick="copyQuote()">Copy</button>
+    <button class="ghost" onclick="addFavorite()">★ Favorite</button>
+    <button class="ghost" onclick="toggleFavorites()">My Favorites</button>
+    <button class="ghost" onclick="shareWhatsApp()">share on WhatsApp</button>
+    <div id="favorites"><h3>★ My Favorites</h3><ul id="favList"></ul></div>
+  </div>
+
+<script>
+const quotes = [
+  // "A cock crows in a household but is heard throughout the village",
+"A custom in its proper path must never be belittled",
+"Bear in mind that the god that gave yam to the child in the forest will provide a hoe for digging",
+"The burden of every story is the truth with which it is told",
+"It is much a mistake to scratch an itching foot from outside of the shoe",
+"It is also much a mistake to try to beat the moon with a pole",
+"I am because we are, and we are because I am",
+"When two people who hardly know each other become bitter enemies, then I suspect that the line dividing disease and death is not the same as the line dividing health and life",
+"It is a fool whose testicles are stepped on twice",
+"We scare away the wolf before we advise the goat",
+"If a woman changes color it means she is pregnant",
+"How can a woman's piece of land be cultivated without the woman knowing the farmer",
+"Let the drums tumble and rumble",
+"You can tell a good host from a bad one by the way he holds the calabash containing your first water",
+"Since we don't only ask to know the unknown but at times ask to know that which we already know and in doing so make us double sure of that which we already know",
+"When a man is swollen it doesn't mean his teeth are also swollen",
+"The hen recognizes when it is a new dawn, but out of respect makes way for the rooster to crow it",
+"Since the very situation confronting us now is equally abnormal, adding one more abnormality to it would not stop the sun from rising",
+"If a visitor lives with you for a while, and has to leave, he either leaves a debt for you to pay or a gift for you to have",
+"He who has seen does not see twice",
+"What the animals have eaten, let them eat and go, it is what is left that we protect",
+"When the elephants fight it is the grass that suffers",
+"A silent fart hurts the most",
+"You are painting the frog green",
+"If there is no tiger in the forest, the monkey will become king",
+"You can't chew with someone else's teeth",
+"He who has butter on his head should not stand in the sun",
+"A dog with money is called Mr. Dog",
+"No bearer of burden shall bear the burden of another bearer",
+"Don't think that a blind eye doesn't know sleep",
+"A heart is like a fence, and every fence has a hole in it",
+"The green grass can never forget the morning sun that licks the dew off its face everyday",
+"A man is at his ugly best when he has just woken up from sleep",
+"They say the early morning mouth smells but it is full of wisdom",
+"If you hate someone, you have to hate even the air around him",
+"Before the deer discovered its hollow habitat under a tree trunk, it slept",
+"I know you know he knows",
+"I dislike something doesn't mean I hate it",
+"It takes a legend to be patient",
+"You can't give what you don't have",
+"Knowledge is treasure but treasure is not knowledge",
+"Nothing lasts forever",
+"The first step of not being afraid is pretending not to be afraid",
+"Wickedness isn't necessarily killing or stealing but the evil you did and the good that you didn't do",
+"The distance between insanity and genius is measured only by success",
+"If you can't explain it simply, you don't understand it well enough",
+"The starting point of all achievement is desire",
+"All progress takes place outside the comfort zone",
+"Success is the sum of small efforts, repeated day in and day out",
+"You may only succeed if you desire succeeding, and you may only fail if you do not mind failing",
+"You can only die with the knowledge you have",
+"A short man is not a small boy",
+"If you are handsome than me, know I'm ugly than you. You can't have everything more than me",
+"I want does not mean I have",
+"A blind mind is not totally blind because he can see nothing",
+"Nothing happens until something happens",
+"A bad excuse is better than none",
+"A bad workman blames his tools",
+"A bird in hand is worth two in the bush",
+"Ability without mentality is barbarism",
+"He who sleeps with itchy anus wakes up with smelly hands",
+"Things work out best for those who make the best of how things work out",
+"If you are willing to do more than you are paid to do, eventually you will be paid to do more than you do",
+"Great minds discuss ideas, average minds discuss events, small minds discuss people",
+"Opportunities don't happen. You create them",
+"No one can make you feel inferior without your consent",
+"A wise man does not determine the depth of water with both of his feet",
+"There has never been a good reason for standing on the way of a moving train",
+"The best time to reconcile with the enemy is when the enemy's house is on fire",
+"When a rich man runs short of words, it is money that does the talking",
+"It is the poor who celebrate salary increases with his landlord",
+"New brooms may sweep well but old ones know the corners",
+"If the shadow of a tree is crooked it is only wise and proper to straighten the tree and not the shadow",
+"A poor man may lack what to eat but not what to say",
+"You should never stand in the rain to cry as no one would see your tears",
+"A spider can never be trapped by her own web",
+"A calabash can never enjoy a happy relationship with the stone",
+"Defeat is the identical twin of success, and he who never experienced defeat will never appreciate victory",
+"A man accused of stealing a goat must not entertain a guest with goat meat",
+"It is never the duty of the cockroach to ask the cock why it has not been crowing",
+"The law is like a spider web, only small insects are trapped",
+"If you blame the rat for stealing your meat, you must equally blame your meat for smelling",
+"A hen may not have breast yet it feeds its children",
+"Too many curves on a path cannot prevent its user from reaching his destination",
+"Size is never a parameter for measuring one's ability",
+"A razor blade may be sharper than a cutlass, yet it cannot cut down a tree",
+"The eye that has seen the ocean may not have respect for the river",
+"Those employed to guide the village dam must not complain of thirst",
+"A candle loses nothing by lighting up other candles",
+"To whom much is given, much is expected",
+"One may refuse to do what he is asked to do and not refuse to be told",
+"One must sometimes swallow his pride in the name of survival",
+"Those that have no dogs must learn to hunt with goats",
+"When a diplomat says yes, he means perhaps, and when he says perhaps, he means no. When a diplomat says no it means he is not really a diplomat",
+"Joy has a slender body that breaks too soon",
+"When a sheep strays into a pride of lions, only the lions can tell the tale",
+"Two competent drivers cannot drive a vehicle at the same time",
+"Two bulls cannot drink water from a pot at the same time lest they lock horns",
+"A thief with enormous wisdom would not have the time to count stolen money at the spot where he stole it",
+"A wise man learns from his mistake but a wiser man learns from the mistake of others",
+"The world is like a piano, what you press is what you hear",
+"Let the second wife rejoice over the beating of the first wife for the same beating awaits her when the third one arrives",
+"You cannot climb the ladder of success with your hands in your pocket",
+"The burial of the rich is always more colorful than the wedding of the poor",
+"A dog that has two masters usually dies of hunger",
+"It is obvious that common sense is not common to the common people, but all the same we shouldn't allow individualism of a heartless kind to shallow both wisdom and common sense",
+"The bird whose feathers are loved by people must not fly close to the ground",
+"An insolent goat must not demonstrate its insolence in the butcher's house",
+"If the centipede loses one of its legs it still doesn't become a cripple",
+"One should never eat with a shovel just because he can't find a spoon",
+"We should stop building castles in the air",
+"Is it not a goat tired of life that will dare challenge the lion to a fight?",
+"Slow motion is always better than no motion. It is better to try and fail than not attempt at all",
+"If belling the cat in the kingdom of the mice is what would save the lives of the mice the question is who will bell the cat?",
+"When the war leaders say we shall fight to the last man, he usually ends up as the last man behind his people at the war front",
+"A hen that swallows a needle would not live to praise itself",
+"A true leader is not measured by the size of his strength, but by the strength of his heart",
+"It is difficult for a killer to stand the test of being killed",
+"A tractor is only efficient in speed only when it is among other tractors",
+"We must learn to disagree agreeably. You don't need to shout in order to be heard, all you need do is increase the quality of your argument",
+"A good farmer does not expect a bumper harvest from a poor soil",
+"Let us stop celebrating laziness and begin to walk our talk",
+"Patience they say is like a piece of elastic that can stretch but only to a point, beyond that point it cuts",
+"We should not relent until our good becomes better and our better become best",
+"It is always better to be roughly right than to be precisely wrong",
+"He who fears for his life is likely to be killed by a falling leaf",
+"Success has many fathers but failure is an orphan",
+"If the bird has learned to fly without perching, the hunter must equally learn to shoot without missing",
+"Patience is bitter but its fruits cause sweet remembrance",
+"A person full of pride may not have room for wisdom",
+"A cat that dreams of becoming a lion must lose its appetite for common rats",
+"If everyone is thinking alike, then someone is not thinking. Because the only true wisdom is knowing you know nothing",
+"When a monkey is destined to fall, all the trees in the forest become slippery",
+"When the winds of change blow, some people build walls, and others build windmills",
+"The mere possession of a hammer in your hand does not make you a carpenter",
+"You cannot disguise a madman by dressing him for an occasion, for his speech and actions will expose him",
+"If you cannot let someone do as you think, then make him think as you do",
+"One cannot pick and train a dog on a hunting day",
+"Long gowns do not hide the sins of the perpetrator",
+"You cannot become king by challenging kings",
+"If you decide to kick at every dog that barks at you on your way, you will not reach your destination in time",
+"One should never mind what he has left behind but what he is yet to find",
+"A snake that will not run away from the hunter's knife surely believes in its venom",
+"Sometimes you don't solve a problem by running away from it",
+"You cannot measure a man's height when he is sitting",
+"The eye of the frog cannot prevent the cow from drinking water in the dam",
+"A child's life is like a blank paper upon which every passerby leaves a mark",
+"It is only a fool who will break open a door when someone else has agreed to open it",
+"A tree that is not above you obviously cannot provide you with its shade",
+"It is not the hungry man who eats but the one who has food",
+"The vulture does not have a big nostril, yet it is able to tell where carcass lies",
+"No matter how poor the economy of the jungle becomes it is not possible that lion will eat grass",
+"A monkey cannot repent of eating banana",
+"The only time appropriate to trust the lion is when you are out of his sight",
+"He who knows not the way to the river must follow trails of broken pots",
+"The only constant variable in life is change",
+"A famous palm wine joint does not need a sign post",
+"A man who wants to cross a river must not bother wetting his feet",
+"One can never trust his enemy in darkness",
+"An optimist usually grabs victory at the jaws of defeat whereas a pessimist does otherwise",
+"The liar thinks the listener doesn't have sense",
+"Our stories maybe singular but our destination is shared",
+"Faith is taking the first step even when you don't see the whole staircase",
+"Those who judge us merely by the heights we have achieved would do well to remember the depths from which we started",
+"Without good data, we're flying blind",
+"If you can't see it you can't solve it",
+"I never lose I either win or learn",
+"The big names earn their reputations for precisely the reason we've just seen They have a habit of making their presence felt.",
+"If you ever see a lion or a wolf, run towards it but if you ever see a duck or a chicken run away from it said the worm Everyone advises you based on their perspective",
+"Tell you the truth The gold adorning the neck once was found in rocky soils",
+"Your mind is like water When it is agitated it becomes difficult to see but when you let it settle; the answer becomes clear",
+"don't be sad because sad spelt backwards is das and das not good",
+"Not understanding that you're a horrible person doesn't make you less of a horrible person",
+"Your identity is your most valuable possession Protect it",
+"There's a benefit to losing You get to learn from your mistakes",
+"I don't want to survive. I want to live",
+"You must not let anyone define your limits because of where you come from. Your only limit is your soul",
+"if you are sad Don't cry just look up at the sky and say, Helikopter Helikopter",
+"Forget what hurt you in the past but never forget what it taught you",
+"Seeking Knowledge is compulsory",
+];
+
+let current = "";
+let favorites = JSON.parse(localStorage.getItem("trygveFavorites") || "[]");
+
+let bag = [];
+
+function shuffleBag() {
+ bag = [...quotes.keys()];
+ for (let i = bag.length - 1; i > 0; i--) {
+ const j = Math.floor(Math.random() * (i + 1));
+ [bag[i], bag[j]] = [bag[j], bag[i]];
+ }
+}
+
+function newQuote() {
+ if (bag.length === 0) shuffleBag();
+ const index = bag.pop();
+ const quoteEl = document.getElementById("quote");
+ quoteEl.classList.add("fade-out");
+
+ setTimeout(() => {
+ current = quotes[index];
+ quoteEl.textContent = '"' + current + '"';
+ document.getElementById("counter").textContent =
+ "Quote " + (index + 1) + " of " + quotes.length + " • " + bag.length + " remaining before repeat";
+ quoteEl.classList.remove("fade-out");
+ }, 400);
+}
+
+function shareWhatsApp() {
+ if (!current) return alert("Get a quote first");
+ const text = encodeURIComponent('"' + current + '" - Sage\n\nFrom Trygve Brain');
+ window.open("https://wa.me/?text=" + text, "_blank");
+}
+function copyQuote() {
+  if (!current) return alert("Get a quote first");
+  navigator.clipboard.writeText(current + " - Sage");
+  alert("Copied");
+}
+function addFavorite() {
+  if (!current) return alert("Get a quote first");
+  if (!favorites.includes(current)) {
+    favorites.push(current);
+    localStorage.setItem("trygveFavorites", JSON.stringify(favorites));
+  }
+  alert("Saved to favorites");
+  renderFavorites();
+}
+function renderFavorites() {
+  document.getElementById("favList").innerHTML =
+    favorites.map(q => "<li>" + q + "</li>").join("");
+}
+function toggleFavorites() {
+  const box = document.getElementById("favorites");
+  box.style.display = box.style.display === "block" ? "none" : "block";
+  renderFavorites();
+}
+</script>
+</body>
+</html>
